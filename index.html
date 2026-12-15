@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leiann Alkhudair | Portfolio</title>
+<meta name="description" content="Portfolio of Leiann Alkhudair, Information Systems and Business Analytics student at Imam Abdulrahman Bin Faisal University: development, data and machine learning projects.">
+<meta property="og:title" content="Leiann Alkhudair | Portfolio">
+<meta property="og:description" content="Development, data and machine learning projects by Leiann Alkhudair.">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16; --bg2:#0b1122; --card:rgba(255,255,255,.035); --card-h:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#eef1f8; --muted:#9aa3b8; --dim:#6b7489;
+  --a1:#5b8cff; --a2:#2fd3c5; --a3:#a879ff; --gold:#f2c14e;
+  --grad:linear-gradient(120deg,var(--a1),var(--a2));
+  --r:20px; --pad:clamp(20px,5vw,40px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+::selection{background:var(--a1);color:#fff}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.5}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+.orb.o1{width:520px;height:520px;background:var(--a1);top:-180px;left:-120px;animation:drift 18s ease-in-out infinite}
+.orb.o2{width:420px;height:420px;background:var(--a2);top:60px;right:-140px;opacity:.3;animation:drift 22s ease-in-out infinite reverse}
+.orb.o3{width:380px;height:380px;background:var(--a3);top:55%;left:40%;opacity:.14;animation:drift 26s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(40px,30px) scale(1.08)}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(7,11,22,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Sora,Inter,system-ui,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-style:normal;font-size:14px;color:#061022;font-weight:800}
+.menu{display:flex;gap:6px;align-items:center}
+.menu a{font-size:14px;font-weight:500;color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.menu a:hover{color:var(--ink);background:var(--card-h)}
+.menu a.cta-s{color:#061022;background:var(--grad);font-weight:600;margin-left:6px}
+.burger{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;place-items:center}
+.burger span,.burger span::before,.burger span::after{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.25s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+nav.open .burger span{background:transparent}
+nav.open .burger span::before{top:0;transform:rotate(45deg)}
+nav.open .burger span::after{top:0;transform:rotate(-45deg)}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--muted);border:1px solid var(--line2);background:var(--card);padding:7px 14px 7px 10px;border-radius:999px;margin-bottom:26px}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--a2);box-shadow:0 0 0 4px rgba(47,211,197,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(47,211,197,0)}}
+h1{font-family:Sora,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(40px,7.2vw,82px);line-height:1.02;letter-spacing:-.035em;margin-bottom:24px}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.9vw,19px);color:var(--muted);max-width:560px;margin-bottom:34px}
+.lead strong{color:var(--ink);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;border:1px solid var(--line2)}
+.btn.p{background:var(--grad);color:#061022;border:0;box-shadow:0 10px 30px -10px rgba(91,140,255,.6)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(91,140,255,.75)}
+.btn.g{background:var(--card)}
+.btn.g:hover{background:var(--card-h);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+
+/* code card */
+.code{position:relative;border-radius:var(--r);border:1px solid var(--line2);background:linear-gradient(180deg,rgba(17,24,45,.92),rgba(10,15,30,.92));box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(91,140,255,.08) inset;overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s}
+.code:hover{transform:none}
+.code::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(91,140,255,.7),transparent 40%,transparent 60%,rgba(47,211,197,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.code-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.code-top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.code-top i:nth-child(2){background:#febc2e}.code-top i:nth-child(3){background:#28c840}
+.code-top span{margin-left:10px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim)}
+pre{font-family:"JetBrains Mono",monospace;font-size:clamp(12px,1.25vw,14px);line-height:1.85;padding:20px 22px 24px;white-space:pre-wrap;word-break:break-word;color:#c9d1e6}
+.k{color:#8fb4ff}.s{color:#7ee0c3}.n{color:#f2c14e}.p2{color:#6b7489}
+.cursor{display:inline-block;width:8px;height:16px;background:var(--a2);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-20px;margin-bottom:20px}
+.stat{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px 22px 20px;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--grad);opacity:.6}
+.stat b{display:block;font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* sections */
+section{padding:clamp(72px,10vw,120px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:13px;color:var(--a2);margin-bottom:14px}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--a2)}
+h2{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:14px}
+.sub{color:var(--muted);max-width:600px;margin-bottom:38px;font-size:17px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:8px}
+
+/* filters */
+.filters{display:flex;gap:8px;margin-bottom:28px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;font:inherit;font-size:14px;font-weight:500;padding:9px 18px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--muted);cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--ink)}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* projects */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,background .3s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(91,140,255,.12),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-4px);border-color:var(--line2);background:var(--card-h)}
+.card:hover::before{opacity:1}
+.card.hide{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(91,140,255,.12);color:var(--a1);flex:none}
+.ico svg{width:22px;height:22px}
+.ico.t{background:rgba(47,211,197,.12);color:var(--a2)}.ico.v{background:rgba(168,121,255,.12);color:var(--a3)}.ico.y{background:rgba(242,193,78,.12);color:var(--gold)}
+.date{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim);text-align:right}
+.course{font-size:13px;color:var(--a2);font-weight:500;margin-bottom:6px}
+.card h3{font-family:Sora,Inter,system-ui,sans-serif;font-size:20px;font-weight:600;line-height:1.3;margin-bottom:10px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.card ul{list-style:none;margin-bottom:20px;display:grid;gap:8px}
+.card li{font-size:14.5px;color:#c3cadb;padding-left:20px;position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--grad);transform:rotate(45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11.5px;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#c3cadb}
+
+/* featured */
+.feat{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,4vw,48px);padding:clamp(26px,4vw,44px);background:linear-gradient(135deg,rgba(91,140,255,.14),rgba(47,211,197,.06) 60%,rgba(255,255,255,.02));border-color:rgba(91,140,255,.35)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#061022;background:var(--grad);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.feat h3{font-size:clamp(24px,3vw,32px)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.metric{border:1px solid var(--line2);background:rgba(7,11,22,.5);border-radius:14px;padding:16px}
+.metric b{display:block;font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:700}
+.metric span{font-size:12.5px;color:var(--muted);line-height:1.4;display:block}
+.flow{border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(7,11,22,.5);margin-bottom:22px}
+.flow small{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:11px;color:var(--dim);display:block;margin-bottom:12px}
+.steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.steps span{font-size:12.5px;font-weight:500;padding:6px 10px;border-radius:8px;background:rgba(91,140,255,.12);color:#cfdcff}
+.steps i{color:var(--dim);font-style:normal;font-size:12px}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--a2);font-size:15px;margin-bottom:18px}
+.link:hover{gap:12px}
+.link{transition:gap .2s}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.skill{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:26px}
+.skill h4{font-family:Sora,Inter,system-ui,sans-serif;font-size:17px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.skill h4 .ico{width:36px;height:36px;border-radius:10px}
+.skill h4 .ico svg{width:18px;height:18px}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.award{grid-column:1/-1;display:flex;align-items:center;gap:clamp(18px,3vw,32px);border:1px solid rgba(242,193,78,.35);background:linear-gradient(120deg,rgba(242,193,78,.12),rgba(255,255,255,.02));border-radius:var(--r);padding:clamp(22px,3.5vw,34px)}
+.trophy{width:clamp(60px,8vw,76px);height:clamp(60px,8vw,76px);flex:none;border-radius:20px;display:grid;place-items:center;background:rgba(242,193,78,.16);color:var(--gold)}
+.trophy svg{width:55%;height:55%}
+.award h3{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(19px,2.4vw,24px);font-weight:600;margin-bottom:4px}
+.award p{color:var(--muted);font-size:15px}
+.big{margin-left:auto;font-family:Sora,Inter,system-ui,sans-serif;font-weight:800;font-size:clamp(28px,4.5vw,48px);color:var(--gold);white-space:nowrap}
+.cert{border:1px solid var(--line);background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.cert:hover{transform:translateY(-4px);border-color:var(--line2)}
+.thumb{position:relative;aspect-ratio:1.45;background:#fff;overflow:hidden;cursor:zoom-in;border:0;padding:0;width:100%;display:block}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.cert:hover .thumb img{transform:scale(1.04)}
+.thumb::after{content:"View certificate";position:absolute;inset:auto 12px 12px auto;font-size:12px;font-weight:600;color:#fff;background:rgba(7,11,22,.8);padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .3s}
+.cert:hover .thumb::after{opacity:1}
+.noimg{aspect-ratio:1.45;display:grid;place-items:center;background:linear-gradient(135deg,rgba(47,211,197,.1),rgba(91,140,255,.06));border-bottom:1px solid var(--line)}
+.noimg div{text-align:center;color:var(--a2)}
+.noimg svg{width:42px;height:42px;margin:0 auto 8px}
+.noimg span{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--dim)}
+.cbody{padding:22px 24px 24px}
+.issuer{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--a2);margin-bottom:6px}
+.cbody h4{font-family:Sora,Inter,system-ui,sans-serif;font-size:17px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.cbody p{font-size:14.5px;color:var(--muted)}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:clamp(24px,4vw,40px)}
+.edu h3{font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(22px,3vw,28px);font-weight:600;margin-bottom:6px}
+.edu p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ring{width:clamp(120px,16vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a2) 0 86.6%,rgba(255,255,255,.08) 0);position:relative}
+.ring::before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--bg2)}
+.ring div{position:relative;text-align:center}
+.ring b{display:block;font-family:Sora,Inter,system-ui,sans-serif;font-size:clamp(26px,3.5vw,34px);font-weight:700;line-height:1}
+.ring span{font-size:12px;color:var(--muted)}
+
+/* contact */
+.contact{text-align:center;border:1px solid var(--line2);border-radius:28px;padding:clamp(40px,7vw,80px) var(--pad);background:radial-gradient(ellipse at top,rgba(91,140,255,.22),transparent 60%),var(--card);position:relative;overflow:hidden}
+.contact h2{font-size:clamp(32px,5.5vw,60px)}
+.contact .sub{margin:0 auto 32px}
+.contact .btns{justify-content:center}
+footer{padding:36px 0 44px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(3,6,14,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(1000px,100%);max-height:85vh;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb button{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--card-h);color:var(--ink);font-size:22px;cursor:pointer}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:44px}
+  .code{transform:none;max-width:560px}
+  .stats{grid-template-columns:repeat(2,1fr);margin-top:0}
+  .feat{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .burger{display:grid}
+  .menu{position:absolute;top:68px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:4px;padding:12px;border-radius:18px;background:#0b1122;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.6);border:1px solid var(--line2);opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}
+  nav.open .menu{opacity:1;pointer-events:auto;transform:none}
+  nav.open{background:rgba(7,11,22,.95)}
+  .menu a{padding:14px 16px;font-size:16px}
+  .menu a.cta-s{margin:6px 0 0;text-align:center}
+  .hero{padding-top:100px;min-height:auto}
+  .btns .btn{flex:1 1 auto;justify-content:center}
+  .card{padding:22px}
+  .metrics{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .metric{padding:12px}
+  .award{flex-wrap:wrap}
+  .big{margin-left:0;width:100%}
+  .edu{grid-template-columns:1fr}
+  .ring{justify-self:start}
+  .orb.o1{width:340px;height:340px}.orb.o2{width:280px;height:280px}
+}
+@media (max-width:400px){
+  .stats{gap:10px}.stat{padding:16px}
+}
+@media (max-width:340px){.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><i>LA</i>Leiann Alkhudair</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span></button>
+  <div class="menu" id="menu">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#education">Education</a>
+    <a class="cta-s" href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="pill rv"><b></b>Open to co-op training · January 2027</div>
+    <h1 class="rv">Turning data into <span class="gt">working solutions.</span></h1>
+    <p class="lead rv">I'm <strong>Leiann Alkhudair</strong>, a final-year Information Systems &amp; Business Analytics student at Imam Abdulrahman Bin Faisal University. I build data-driven applications, machine learning models and systems that solve real business problems.</p>
+    <div class="btns rv">
+      <a class="btn p" href="#projects">View my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn g" href="mailto:la.aalkhudair@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Get in touch</a>
+    </div>
+  </div>
+  <div class="code rv" aria-label="Profile summary">
+    <div class="code-top"><i></i><i></i><i></i><span>leiann.json</span></div>
+<pre><span class="p2">{</span>
+  <span class="k">"name"</span>: <span class="s">"Leiann Alkhudair"</span>,
+  <span class="k">"major"</span>: <span class="s">"IS &amp; Business Analytics"</span>,
+  <span class="k">"university"</span>: <span class="s">"IAU, Dammam"</span>,
+  <span class="k">"gpa"</span>: <span class="n">4.33</span>,
+  <span class="k">"stack"</span>: [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Power BI"</span>],
+  <span class="k">"focus"</span>: [<span class="s">"Development"</span>, <span class="s">"Data"</span>, <span class="s">"Machine Learning"</span>],
+  <span class="k">"available"</span>: <span class="s">"Jan 2027"</span>
+<span class="p2">}</span> <span class="cursor"></span></pre>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat rv"><b data-count="9">9</b><span>Projects</span></div>
+    <div class="stat rv"><b data-count="6">6</b><span>Certificates</span></div>
+    <div class="stat rv"><b>Top 10%</b><span>National consulting championship</span></div>
+    <div class="stat rv"><b>4.33<small style="font-size:.5em;color:var(--muted)"> / 5</small></b><span>GPA</span></div>
+  </div>
+</div>
+
+<section id="projects"><div class="wrap">
+  <div class="eyebrow rv">01 / projects</div>
+  <h2 class="rv">Selected work</h2>
+  <p class="sub rv">Development, machine learning, systems design and strategy projects, most built in teams for real organizations and datasets.</p>
+
+  <div class="filters rv" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="dev">Development</button>
+    <button data-f="ml">Data &amp; ML</button>
+    <button data-f="sys">Systems Design</button>
+    <button data-f="biz">Strategy</button>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <article class="card feat rv" data-c="dev sys">
+      <div>
+        <span class="badge">★ Featured · VR House Hackathon</span>
+        <div class="course">BIS 403 · Digital Transformation · Nov – Dec 2026</div>
+        <h3>SmartOps: Morning Operations Digest &amp; Live KPIs</h3>
+        <p>VR House gave us a real problem: leadership had no single view of daily operations without asking several people. Our team built a system that calculates four marketplace KPIs, sends management a morning digest, and alerts the right team when something needs attention.</p>
+        <ul>
+          <li>Classifies each KPI change as Normal, Watch or Critical, with a suggested action from an agreed playbook</li>
+          <li>Arabic-first interactive web prototype, tested across five scenarios</li>
+          <li>Designed the data governance, technology selection and a 12-week implementation roadmap</li>
+        </ul>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <div class="metrics">
+          <div class="metric"><b>4</b><span>KPIs automated</span></div>
+          <div class="metric"><b>15 min</b><span>Alert check cycle</span></div>
+          <div class="metric"><b>5/5</b><span>Test scenarios passed</span></div>
+        </div>
+        <div class="flow">
+          <small>// how it works</small>
+          <div class="steps"><span>Collect</span><i>→</i><span>Calculate</span><i>→</i><span>Check</span><i>→</i><span>Recommend</span><i>→</i><span>Deliver</span></div>
+        </div>
+        <a class="link" href="https://splendid-lebkuchen-77ba9d.netlify.app" target="_blank" rel="noopener">Open the live prototype
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div class="tags"><span class="tag">Python</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Digital Transformation</span><span class="tag">Team project</span></div>
+      </div>
+    </article>
+
+    <article class="card rv" data-c="ml">
+      <div class="top"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="date">Fall 2026</div></div>
+      <div class="course">BIS 404 · Predictive Analytics</div>
+      <h3>FraudLens: Credit Card Fraud Detection</h3>
+      <p>Compared two anomaly detection models on 283,726 transactions where only 0.17% were fraud.</p>
+      <ul>
+        <li>Trained Isolation Forest and One-Class SVM on legitimate transactions only</li>
+        <li>Threshold tuning cut false alarms by about 95%</li>
+        <li>The top 1% of ranked transactions captured 78% of fraud cases</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Pandas</span><span class="tag">Google Colab</span></div>
+    </article>
+
+    <article class="card rv" data-c="sys">
+      <div class="top"><div class="ico v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></div><div class="date">Fall 2026</div></div>
+      <div class="course">BIS 451 · Business Process Analysis</div>
+      <h3>CoopTrack: Co-op Training Management System</h3>
+      <p>A centralized system design that replaces the manual, email-based co-op process with one platform for students, companies, the Co-op Unit and supervisors.</p>
+      <ul>
+        <li>Context, Level 0 and child DFDs, both logical and physical</li>
+        <li>CRUD matrix and event response table</li>
+        <li>UML use case, activity, sequence, class, communication and state chart diagrams</li>
+      </ul>
+      <div class="tags"><span class="tag">UML</span><span class="tag">DFD</span><span class="tag">Visio</span><span class="tag">draw.io</span></div>
+    </article>
+
+    <article class="card rv" data-c="dev">
+      <div class="top"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div><div class="date">Mar – May 2026</div></div>
+      <div class="course">Programming for Analytics</div>
+      <h3>Ticket Sales Management System</h3>
+      <p>A Python application for managing and analyzing event ticket sales.</p>
+      <ul>
+        <li>User authentication, ticket entry, search and retrieval</li>
+        <li>CSV data storage and sales reporting</li>
+        <li>Revenue, event and sales-trend visualizations</li>
+      </ul>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div>
+    </article>
+
+    <article class="card rv" data-c="ml">
+      <div class="top"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="date">Apr – Jun 2026</div></div>
+      <div class="course">Data Visualization</div>
+      <h3>Fashion Retail Sales Dashboard</h3>
+      <p>An interactive business intelligence dashboard analyzing fashion retail sales, built end to end in Power BI.</p>
+      <ul>
+        <li>Data cleaning, EDA, KPI identification and multivariate analysis</li>
+        <li>Designed with preattentive attributes and Gestalt principles</li>
+        <li>Data storytelling with Aristotle's persuasion pillars and Freytag's Pyramid</li>
+      </ul>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">EDA</span><span class="tag">Data Storytelling</span></div>
+    </article>
+
+    <article class="card rv" data-c="ml">
+      <div class="top"><div class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div class="date">Oct – Dec 2025</div></div>
+      <div class="course">Business Analytics · Capstone</div>
+      <h3>Predictive &amp; Statistical Analysis</h3>
+      <p>Statistical and predictive analytics on structured business datasets to support decision-making.</p>
+      <ul>
+        <li>Correlation, and simple and multiple linear regression</li>
+        <li>Hypothesis testing (t-tests) and ANOVA</li>
+        <li>Recommendations for planning and forecasting</li>
+      </ul>
+      <div class="tags"><span class="tag">Regression</span><span class="tag">ANOVA</span><span class="tag">t-test</span></div>
+    </article>
+
+    <article class="card rv" data-c="biz">
+      <div class="top"><div class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h4a4 4 0 0 0 4-4V8"/></svg></div><div class="date">Fall 2026</div></div>
+      <div class="course">BIS 402 · Decision Making &amp; Optimization</div>
+      <h3>Production &amp; Delivery Optimization for LANA / Luna</h3>
+      <p>Two optimization models for a Saudi canned-food manufacturer.</p>
+      <ul>
+        <li>Linear programming plan: 440,000 SAR maximum monthly profit</li>
+        <li>Dynamic programming route: 554 km shortest delivery path</li>
+        <li>Solved with graphical, simplex and Excel Solver methods</li>
+      </ul>
+      <div class="tags"><span class="tag">Linear Programming</span><span class="tag">Dynamic Programming</span><span class="tag">Excel Solver</span></div>
+    </article>
+
+    <article class="card rv" data-c="biz">
+      <div class="top"><div class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><div class="date">Mar – May 2026</div></div>
+      <div class="course">Business Problem Analysis · Capstone</div>
+      <h3>Jarir E-Commerce Strategic Analysis</h3>
+      <p>Why Jarir Bookstore's e-commerce platform underperforms against Amazon and Noon, and how to fix it.</p>
+      <ul>
+        <li>Full five-phase Business Problem Analysis framework</li>
+        <li>PESTLE, Porter's Five Forces, Five Whys, Fishbone and Voice of Customer</li>
+        <li>Solutions ranked with MCDA and KPI analysis</li>
+      </ul>
+      <div class="tags"><span class="tag">MCDA</span><span class="tag">Root-Cause Analysis</span><span class="tag">PESTLE</span></div>
+    </article>
+
+    <article class="card rv" data-c="biz">
+      <div class="top"><div class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg></div><div class="date">Fall 2026</div></div>
+      <div class="course">MGMT 401 · Strategic Management</div>
+      <h3>Lumi Rental Strategic Plan</h3>
+      <p>A full strategic analysis of a Saudi car rental and leasing company.</p>
+      <ul>
+        <li>IFE, EFE, CPM, SWOT, SPACE, BCG, IE and QSPM matrices</li>
+        <li>Fleet utilization targets tracked with a Balanced Scorecard</li>
+      </ul>
+      <div class="tags"><span class="tag">QSPM</span><span class="tag">SWOT</span><span class="tag">Balanced Scorecard</span></div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="eyebrow rv">02 / skills</div>
+  <h2 class="rv">Toolkit</h2>
+  <p class="sub rv">The languages, tools and methods behind my projects.</p>
+  <div class="skills">
+    <div class="skill rv"><h4><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3"/></svg></span>Programming &amp; Web</h4>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">JSON</span><span class="tag">GitHub</span><span class="tag">Google Colab</span></div></div>
+    <div class="skill rv"><h4><span class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>Databases</h4>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">SQL Server</span><span class="tag">T-SQL</span><span class="tag">Database Modeling</span><span class="tag">ERD</span><span class="tag">Normalization</span></div></div>
+    <div class="skill rv"><h4><span class="ico v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></span>Machine Learning</h4>
+      <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Anomaly Detection</span><span class="tag">Predictive Modeling</span><span class="tag">Feature Engineering</span><span class="tag">Threshold Tuning</span><span class="tag">Model Evaluation</span></div></div>
+    <div class="skill rv"><h4><span class="ico v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></span>Systems Analysis &amp; Design</h4>
+      <div class="tags"><span class="tag">DFDs</span><span class="tag">UML</span><span class="tag">CRUD Matrix</span><span class="tag">Process Modeling</span><span class="tag">Visio</span><span class="tag">draw.io</span></div></div>
+    <div class="skill rv"><h4><span class="ico t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Data &amp; BI</h4>
+      <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Data Visualization</span><span class="tag">Data Storytelling</span><span class="tag">Google Analytics</span><span class="tag">Microsoft Azure</span></div></div>
+    <div class="skill rv"><h4><span class="ico y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/></svg></span>Analytics &amp; Optimization</h4>
+      <div class="tags"><span class="tag">EDA</span><span class="tag">Regression</span><span class="tag">ANOVA</span><span class="tag">Forecasting</span><span class="tag">Linear Programming</span><span class="tag">Dynamic Programming</span><span class="tag">MCDA</span></div></div>
+  </div>
+</div></section>
+
+<section id="certificates"><div class="wrap">
+  <div class="eyebrow rv">03 / certificates</div>
+  <h2 class="rv">Certificates &amp; recognition</h2>
+  <p class="sub rv">Training and achievements beyond the classroom. Click a certificate to view it.</p>
+  <div class="certs">
+    <div class="award rv">
+      <div class="trophy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div>
+      <div><h3>Consulting Championship 2026</h3><p>Saudi Aramco-sponsored · Top 200 of 2,000+ teams across 10 universities · Strategic cases in AI adoption and energy transition</p></div>
+      <div class="big">Top 10%</div>
+    </div>
+
+    <div class="cert rv"><button class="thumb" data-img="cert-sql-server-specialization.jpg" aria-label="View SQL Server specialization certificate"><img src="cert-sql-server-specialization.jpg" alt="Databases Microsoft SQL Server specialization certificate" loading="lazy"></button>
+      <div class="cbody"><div class="issuer">Edraak × Arab Bank · Sep 2026</div><h4>Databases: Microsoft SQL Server Specialization</h4><p>Four courses on database design, analysis and T-SQL querying.</p></div></div>
+    <div class="cert rv"><button class="thumb" data-img="cert-sql-server-analysis-modeling.jpg" aria-label="View SQL Server analysis and modeling certificate"><img src="cert-sql-server-analysis-modeling.jpg" alt="Microsoft SQL Server Database Analysis and Modeling certificate" loading="lazy"></button>
+      <div class="cbody"><div class="issuer">Edraak × Arab Bank · Sep 2026</div><h4>SQL Server Database Analysis &amp; Modeling</h4><p>Database modeling with ERDs, normalization and queries.</p></div></div>
+    <div class="cert rv"><button class="thumb" data-img="cert-sdaia-ai.jpg" aria-label="View SDAIA AI certificate"><img src="cert-sdaia-ai.jpg" alt="SDAIA Artificial Intelligence Concepts and Advanced Applications certificate" loading="lazy"></button>
+      <div class="cbody"><div class="issuer">SDAIA · Sep 2026</div><h4>Artificial Intelligence Concepts &amp; Advanced Applications</h4><p>Part of SDAIA's initiative to train one million Saudis in AI (SAMAI).</p></div></div>
+    <div class="cert rv"><button class="thumb" data-img="cert-digital-analytics.jpg" aria-label="View Digital Analytics certificate"><img src="cert-digital-analytics.jpg" alt="Edraak Digital Analytics certificate" loading="lazy"></button>
+      <div class="cbody"><div class="issuer">Edraak · Jun 2026</div><h4>Digital Analytics</h4><p>Website and app tracking with Google Analytics, interaction maps and Search Console.</p></div></div>
+    <div class="cert rv"><div class="noimg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Doroob · HRDF</span></div></div>
+      <div class="cbody"><div class="issuer">Doroob · Jun 2026 · 3 hours</div><h4>Predictive Analytics</h4><p>Predictive concepts, data analysis, forecasting and risk assessment.</p></div></div>
+    <div class="cert rv"><div class="noimg"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>Doroob · HRDF</span></div></div>
+      <div class="cbody"><div class="issuer">Doroob · Jun 2026 · 6 hours</div><h4>Excel Program</h4><p>Formulas, functions, data organization, charts and conditional formatting.</p></div></div>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="eyebrow rv">04 / education</div>
+  <h2 class="rv">Education</h2>
+  <p class="sub rv">&nbsp;</p>
+  <div class="edu rv">
+    <div>
+      <h3>Imam Abdulrahman Bin Faisal University</h3>
+      <p>B.Sc. Information Systems &amp; Business Analytics · College of Business Administration · Expected June 2027</p>
+      <div class="chips"><span class="tag">Executive Team Member, MIS Club</span><span class="tag">Active Member, CBA Club</span><span class="tag">Dammam, Saudi Arabia</span></div>
+    </div>
+    <div class="ring"><div><b>4.33</b><span>of 5.00 GPA</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap">
+  <div class="contact rv">
+    <div class="eyebrow" style="justify-content:center">05 / contact</div>
+    <h2>Let's build something <span class="gt">together.</span></h2>
+    <p class="sub">I'm looking for a co-op training opportunity starting January 2027 in development, IT or data.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:la.aalkhudair@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>la.aalkhudair@gmail.com</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Leiann Alkhudair</span><span>Built with HTML, CSS &amp; JavaScript</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Certificate preview"><button id="lbx" aria-label="Close">×</button><img id="lbimg" alt=""></div>
+
+<script>
+// nav
+const nav=document.getElementById('nav'),burger=document.getElementById('burger');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+// filters
+const btns=document.querySelectorAll('#filters button'),cards=document.querySelectorAll('#grid .card');
+btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;
+  cards.forEach(c=>c.classList.toggle('hide',!(f==='all'||c.dataset.c.split(' ').includes(f))))});
+
+// spotlight
+cards.forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+// lightbox
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+document.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>{lbimg.src=t.dataset.img;lbimg.alt=t.querySelector('img').alt;lb.classList.add('on');document.body.style.overflow='hidden'});
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+lb.onclick=e=>{if(e.target!==lbimg)close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+</script>
+</body>
+</html>
